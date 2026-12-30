@@ -2,6 +2,7 @@ package app
 
 import (
 	"embed"
+	"komra/internal/shell"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
@@ -9,6 +10,9 @@ import (
 func createWailsApplication(assets embed.FS) *application.App {
 	wails := application.New(application.Options{
 		Name: "Komra",
+		Services: []application.Service{
+			application.NewService(shell.New()),
+		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
 		},

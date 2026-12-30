@@ -103,7 +103,7 @@ function splitPane(
         return {
             ...pane,
             children: pane.children.map(child =>
-                splitPane(child, targetViewId, direction)
+                splitPane(child, targetViewId, direction, size)
             )
         };
     }
